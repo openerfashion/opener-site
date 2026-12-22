@@ -79,6 +79,14 @@ a{color:inherit}
 .nl:hover{background:var(--commercial);color:var(--ink)}
 .nl small{font-weight:600;color:var(--muted);font-size:.8rem}
 footer .nlf{color:var(--commercial);font-weight:700}
+.a2hs{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(255,255,255,.14);padding:10px 12px;font-size:.88rem;max-width:520px}
+.a2hs[hidden]{display:none}
+.a2hs>div{flex:1}
+.a2hs b{display:block;font-weight:800;font-size:.95rem}
+#a2hs-go{font:800 .9rem var(--body);background:var(--white);color:var(--cobalt);border:0;padding:0 14px;min-height:40px;cursor:pointer}
+#a2hs-go[hidden]{display:none}
+.a2hs .x{all:unset;cursor:pointer;font-size:1.5rem;line-height:1;padding:6px 8px}
+.a2hs .x:focus-visible{outline:3px solid var(--white)}
 
 /* tabs */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
@@ -251,6 +259,7 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
     </div>
     <div class="checked">All links checked <span id="s-checked"></span> · refreshed Mon, Wed &amp; Fri</div>
     <a class="nl" href="https://preview.mailerlite.io/forms/2845843/205940023039625117/share" target="_blank" rel="noopener">Get OPENER Weekly ↗ <small>Free, every Monday</small></a>
+    <div class="a2hs" id="a2hs" hidden><div><b>Get OPENER on your phone</b><span id="a2hs-how"></span></div><button type="button" id="a2hs-go" hidden>Add</button><button type="button" class="x" id="a2hs-x" aria-label="Dismiss">×</button></div>
   </div>
 </header>
 
@@ -365,6 +374,7 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
     <details><summary>What is the difference between an internship and a placement year?</summary><p>A placement year is usually 9 to 13 months, taken between the second and final year of a degree that includes one. An internship can run from a few weeks to six months and is often open to graduates too. Each listing says who can apply.</p></details>
     <details><summary>How do I find opportunities near me?</summary><p>Open Filters and pick your nearest town under "Near me", then choose how far you're happy to travel. You'll see roles within that distance plus anything open UK-wide or online. Sort by "Nearest first" to put the closest at the top, or use the region menu to browse an area.</p></details>
     <details><summary>Who is OPENER for?</summary><p>Anyone aged 18 or over starting out in fashion: students, graduates, self-taught creatives, emerging designers, junior professionals and career-changers.</p></details>
+    <details><summary>Can I get OPENER on my phone like an app?</summary><p>Yes, free. On an iPhone, open openerfashion.co.uk in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the ⋮ menu, then Add to Home screen or Install app. OPENER then opens from its own icon, full screen, with the latest listings each time.</p></details>
   </section>
 </main>
 
@@ -3181,6 +3191,25 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
   if(window.matchMedia('(max-width:600px)').matches) more.hidden=true;
   ft.addEventListener('click',function(){ more.hidden=!more.hidden; ft.setAttribute('aria-expanded',String(!more.hidden)); });
   render();
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('a2hs'); if(!el) return;
+  var onSite=/(^|\.)openerfashion\.co\.uk$/.test(location.hostname);
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  var dismissed=false; try{ dismissed=localStorage.getItem('opener-a2hs')==='no'; }catch(e){}
+  if(!onSite||standalone||dismissed) return;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+  var how=document.getElementById('a2hs-how'), go=document.getElementById('a2hs-go');
+  if(ios){ how.textContent='Tap Share, then Add to Home Screen.'; el.hidden=false; }
+  else if(android){ how.textContent='Tap the ⋮ menu, then Add to Home screen.'; el.hidden=false; }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); var p=e;
+    how.textContent='Add it like an app. It\'s free.'; go.hidden=false; el.hidden=false;
+    go.onclick=function(){ p.prompt(); el.hidden=true; };
+  });
+  document.getElementById('a2hs-x').onclick=function(){ el.hidden=true; try{ localStorage.setItem('opener-a2hs','no'); }catch(e){} };
 })();
 </script>
 </body>
