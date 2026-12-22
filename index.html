@@ -202,6 +202,11 @@ footer{background:var(--ink);color:var(--white);margin-top:30px}
 footer .wrap{padding-top:24px;padding-bottom:40px}
 footer .sign{font-weight:900;font-size:3rem;margin:0 0 10px}
 footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
+footer .contact{margin:6px 0 18px}
+footer .ch{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:1.6rem;text-transform:uppercase;margin:0 0 8px;opacity:1}
+footer .contact ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px;font-size:.9rem}
+footer .contact a{color:var(--commercial);font-weight:700}
+.src a{color:inherit}
 /* phone-first refinements */
 .srow{display:flex;gap:6px}
 .srow input{flex:1;min-width:0}
@@ -383,6 +388,7 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
     <p class="sign D">Opener.</p>
     <p>Opportunities should be visible to everyone. OPENER is an independent listing: we don't recruit for these roles or collect applications, so always apply through the original link.</p>
     <p><a class="nlf" href="https://preview.mailerlite.io/forms/2845843/205940023039625117/share" target="_blank" rel="noopener">Sign up to OPENER Weekly ↗</a>: the best new roles in your inbox every Monday. Free, no tracking, unsubscribe any time.</p>
+    <div class="contact" id="contact"><p class="ch">Contact</p><ul><li><a href="mailto:hello@openerfashion.co.uk?subject=Listing%20problem">Report a listing</a>: a broken link, or a role that has closed or is unpaid</li><li><a href="mailto:hello@openerfashion.co.uk?subject=List%20a%20role%20on%20OPENER">List a role</a>: paid early-career roles in fashion and beauty</li><li><a href="mailto:hello@openerfashion.co.uk?subject=Hello%20OPENER">Everything else</a>: universities, partners and press</li></ul><p>hello@openerfashion.co.uk</p></div>
     <p>Details can change after we check them. Confirm the deadline, pay and eligibility on the employer's page before applying. For ages 18+.</p>
   </div>
 </footer>
@@ -3141,7 +3147,7 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
         '<div class="body"><div><h3>'+esc(i.title)+'</h3><div class="org">'+esc(i.org)+'</div><div class="where">'+esc(i.location)+'</div>'+
         (i.eligibility?'<p class="note">'+esc(i.eligibility)+'</p>':'')+tags(i)+howto(i)+'</div>'+deadlineBox(i)+'</div>'+
         '<div><div class="bottom">'+pay+'<a class="apply" href="'+esc(i.url)+'" target="_blank" rel="noopener">Apply ↗</a></div>'+
-        '<div class="src">Checked '+fmt(DATA.checked)+' · via '+esc(i.source)+'</div></div></li>';
+        '<div class="src">Checked '+fmt(DATA.checked)+' · via '+esc(i.source)+' · <a href="mailto:hello@openerfashion.co.uk?subject='+encodeURIComponent('Listing problem: '+i.title+' at '+i.org)+'">Report</a></div></div></li>';
     }).join('') : '<li class="empty">Nothing matches those filters yet. Clear one, or check back Monday, Wednesday or Friday when the list refreshes.</li>';
   }
 
