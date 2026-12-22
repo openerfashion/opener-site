@@ -3184,9 +3184,10 @@ footer p{max-width:65ch;font-size:.88rem;margin:0 0 10px;opacity:.9}
     try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){flash(btn,true);},fb); return; } }catch(e){}
     fb();
   }
-  document.getElementById('list').addEventListener('click',function(e){ var b=e.target.closest('.cp'); if(!b) return; var it=live.filter(function(x){return x.id===b.dataset.id;})[0]; if(it) copyText(asText(it),b); });
+  document.getElementById('list').addEventListener('click',function(e){ var b=e.target.closest('.cp'); if(!b) return; var it=live.filter(function(x){return x.id===b.dataset.id;})[0]; if(it) copyText(asText(it)+'\n\nFound on OPENER: openerfashion.co.uk',b); });
   document.getElementById('copyall').addEventListener('click',function(){ var b=this; if(!CUR.length){ flash(b,false); return; }
-    copyText((st.section==="Call"?'Fashion competitions & funding':'Fashion opportunities')+' (UK), via OPENER\n\n'+CUR.map(asText).join('\n\n')+'\n\nAlways check details on the original advert before applying.',b); });
+    copyText((st.section==="Call"?'Fashion competitions & funding':'Fashion opportunities')+' (UK), via OPENER\n\n'+CUR.map(asText).join('\n\n')+'\n\nAlways check details on the original advert before applying.\nFound on OPENER: openerfashion.co.uk',b); });
+  if(/(^|\.)openerfashion\.co\.uk$/.test(location.hostname)){ var ca=document.getElementById('copyall'); if(ca) ca.remove(); }
   var ft=document.getElementById('ftoggle'), more=document.getElementById('more');
   if(window.matchMedia('(max-width:600px)').matches) more.hidden=true;
   ft.addEventListener('click',function(){ more.hidden=!more.hidden; ft.setAttribute('aria-expanded',String(!more.hidden)); });
